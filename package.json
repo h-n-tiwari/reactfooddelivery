@@ -1,0 +1,30 @@
+{
+  "name": "react-food-delivery",
+  "version": "1.0.0",
+  "description": "Your project description",
+  
+
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html",
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h-n-tiwari/React.git"
+  },
+  "keywords": [],
+  "author": "James",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/h-n-tiwari/React/issues"
+  },
+  "homepage": "https://github.com/h-n-tiwari/React#readme",
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "browserlist": [
+    "last 10 versions"
+  ]
+}

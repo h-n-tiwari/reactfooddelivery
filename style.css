@@ -1,0 +1,104 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black;
+}
+
+.logo {
+    width: 200px;
+    height: 200px;
+}
+ 
+.nav-items {
+    display: flex;
+    
+}
+
+.nav-items > ul {
+    font-size: 20px;
+    display: flex;
+    list-style-type: none;
+
+}
+
+.nav-items > ul > li {
+    padding: 10px;
+    margin: 10px;
+}
+
+.res-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.res-card {
+    margin: 5px;
+    padding: 1px;
+    width: 180px;
+    height: 300px;
+}
+
+.res-card {
+    font-size: 0.75rem;
+}
+
+.text-card {
+    margin: 0;
+    padding: 0;
+}
+
+.text-head1 {
+    font-size: 33px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+.text-head2 {
+    font-style: tahoma, Verdana, sans-serif;
+    font-size: 20px;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+
+}
+
+.text-head3 {
+    font-size: 20px;
+    text-align: center;
+    margin: 0;
+    padding: 2px;
+
+}
+
+.text-head4 {
+    font-size: 23px;
+    text-align: center;
+    margin: 0;
+    padding: 0px;
+}
+
+.text-head5 {
+    font-size: 15px;
+    text-align: center;
+    margin: 0;
+    padding: 4px;
+}
+
+/* h3, h4 {
+    margin: 0;
+    padding: 0;
+} */
+
+.res-card:hover {
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.search {
+    padding: 10px;
+}
+
+.res-logo {
+    width: 180px;
+    height: 160px;
+}
