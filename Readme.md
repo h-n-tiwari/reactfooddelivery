@@ -42,3 +42,14 @@
 - Named export can export multiple things from the same file
 - export const Component;
 - import {Component} from "path";
+
+
+# React Hooks
+
+- It is just a normal JS function
+
+(Normal JS Utility Function)
+- useState() - Used to generate SuperPowerful State Variables in react.
+- Whenever a State Variable updates React Re-Rendered the Components.
+- useEffect() - 
+
