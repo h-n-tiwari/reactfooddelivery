@@ -2,6 +2,11 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header.jsx";    // If u don't put an extension it'll still works .jsx or .js
 import Body from "./components/Body.js";
+import About from "./components/About";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import Contact from "./components/Contact";
+import Error from "./components/Error.jsx";
+import RestaurantMenu from "./components/RestaurantMenu.jsx";
 
 /**
  * Header
@@ -23,7 +28,7 @@ import Body from "./components/Body.js";
  * - Contact
  * @returns
  */
-
+  
 
 
 
@@ -278,11 +283,41 @@ const AppLayout = () => {
   return (
     <div className="app">
       <Header />
-      <Body />
+      <Outlet />
     </div>
   );
 };
 
+const appRouter = createBrowserRouter ([
+  {
+    path: "/",
+    element: <AppLayout />, 
+    children: [
+      {
+        path: "/",
+        element: <Body />,
+      },
+      {
+          path: "/about",
+          element: <About />
+      },
+      {
+         path: "/contact",
+         element: <Contact />
+      },
+      {
+        path: "/restaurants/:resId",
+        element: <RestaurantMenu />,
+      }
+
+    ],
+    errorElement: <Error />,
+  },
+  
+]);
+
+//Creating root
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-root.render(<AppLayout />);
+//Rendering App
+root.render(<RouterProvider router={appRouter} />);

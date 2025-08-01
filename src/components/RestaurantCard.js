@@ -5,7 +5,7 @@ const RestaurantCard = (props) => {
   // console.log(props);          // When u ve to dynamically passing some data to a comoponent u pass an as a props.
   // the 1 bracket is telling that their is some piece of js inside it and the 2 bracket is a js object
   const { resData } = props;
-  const {name,cuisines,avgRating,minDeliveryTime,maxDeliveryTime,locality,cloudinaryImageId,costForTwo} = resData?.info;
+  const { name,cuisines,avgRating,minDeliveryTime,maxDeliveryTime,locality,cloudinaryImageId,costForTwo } = resData?.info;
 //   const img  = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
   
   return (
@@ -24,7 +24,7 @@ const RestaurantCard = (props) => {
         <h4 className="text-head3">{avgRating}</h4>
         <h4 className="text-head4">{minDeliveryTime}-{maxDeliveryTime} min</h4>
         <h4 className="text-head5">{locality}</h4>
-		<h4 className="text-head6">{costForTwo / 100} FOR TWO </h4>
+		    <h4 className="text-head6">{costForTwo / 100} FOR TWO </h4>
       </div>
     </div>
   );
