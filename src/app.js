@@ -1,12 +1,24 @@
+import React, { lazy, Suspense } from "react";              // lazy is a function and Suspense is a Component which comes from react library
 import React from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header.jsx";    // If u don't put an extension it'll still works .jsx or .js
-import Body from "./components/Body.js";
+import Body from "./components/Body.jsx";
 import About from "./components/About";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import Contact from "./components/Contact";
 import Error from "./components/Error.jsx";
 import RestaurantMenu from "./components/RestaurantMenu.jsx";
+// import Grocery from "./components/Grocery.jsx";      // line no. 20  // now i'm not be grocery importing like this now i'm using lazy function to import grocery in line no. 20
+
+
+// Chunking
+// Code Splitting
+// Dynamic Bundling
+// lazy Loading
+// On Demand Loading
+// Dynamic Import
+
+const Grocery = lazy(() => import("./components/Grocery.jsx"));      // this import is basically a funciton and it will take a path of the func.
 
 /**
  * Header
@@ -304,6 +316,14 @@ const appRouter = createBrowserRouter ([
       {
          path: "/contact",
          element: <Contact />
+      },
+      {
+         path: "/grocery",
+         element: 
+        <Suspense 
+          fallback={<h1>Loading......</h1>}>  
+          <Grocery/>
+        </Suspense>,          // Fallback is a PlaceHolder // {} => it is a jsx and we can pass tag or shimmer inside it
       },
       {
         path: "/restaurants/:resId",

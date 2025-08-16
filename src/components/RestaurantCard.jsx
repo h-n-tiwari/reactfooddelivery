@@ -1,4 +1,4 @@
-import { CDN_URL } from "../utils/constants";
+import { CDN_URL } from "../utils/constants.jsx";
 
 const RestaurantCard = (props) => {
   // const RestaurantCard = (resName, cuisine) => {   // u can do it like also this is just JS not React
@@ -9,27 +9,25 @@ const RestaurantCard = (props) => {
 //   const img  = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
   
   return (
-    <div className="res-card" style={{ backgroundColor: "#f0f0f0" }}>
+    <div className="w-[250px] bg-yellow-30 rounded-2xl m-4 p-4 shadow hover:shadow-lg transition h-120 flex flex-col justify-between transform hover:scale-92" >  {/*style={{ backgroundColor: "#f0f0f0" }}*/} {/* for making dynamic u can also w-[200px] instead of usein w-52}*/}
       <img
-        className="res-logo"
+        className="rounded-2xl w-full h-60" //res-logo
         alt="res-logo"
         src={CDN_URL + cloudinaryImageId}
       />
       <div className="text-card">
         {/* <h3 className="text-head1">{props.name}</h3> */}
-        <h3 className="text-head1">{name}</h3>
-        <h4 className="text-head2">{cuisines}</h4>
+        <h3 className="font-bold text-2xl py-4">{name}</h3>
+        <h4 className="font-semibold text-sl text-gray-800">{cuisines}</h4>
         {/* <h3 className="text-head1">{resName}</h3>
                 <h4 className="text-head2">{cuisine}</h4> */}
-        <h4 className="text-head3">{avgRating}</h4>
-        <h4 className="text-head4">{minDeliveryTime}-{maxDeliveryTime} min</h4>
-        <h4 className="text-head5">{locality}</h4>
-		    <h4 className="text-head6">{costForTwo / 100} FOR TWO </h4>
+        <h4 className="text-sl mt-0.5">⭐ {avgRating} </h4>
+        <h4 className="text-sl text-gray-500">10-20 min.</h4>  {/*{minDeliveryTime}-{maxDeliveryTime}*/}
+        <h4 className="text-sl text-gray-500">{locality}</h4>
+		    <h4 className="text-sl text-gray-800">{costForTwo / 100} FOR TWO </h4>
       </div>
     </div>
   );
 };
-
-
 
 export default RestaurantCard;

@@ -18,3 +18,5 @@ const Shimmer = () => {
 };
 
 export default Shimmer;
+
+//CSS uthai thi i// sirf url bas liya tha
