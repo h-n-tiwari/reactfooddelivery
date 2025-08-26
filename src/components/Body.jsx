@@ -1,4 +1,5 @@
 import RestaurantCard from "./RestaurantCard.jsx";
+// import { withPromotedLabel } from "./RestaurantCard.jsx";  
 // import resList from "../utils/mockData.jsx";     // comnt. for line 5
 import { useEffect, useState } from "react"; // line 6
 // import resList from "../utils/mockData.jsx"; // line 9
@@ -16,9 +17,12 @@ const Body = () => {
 
   const [searchText, setSearchText] = useState("");
 
+  // const RestaurantCardPromoted = withPromotedLabel(RestaurantCard);
+
   // Don't use useState hook inside the if else condition and function and for it'll create inconsistnecy in ur program and react doesn't like inconsistency
   // Whenever state variables update, react triggers a reconciliation cycle(re-renders the component)
-  console.log("Body Rendered");
+  // console.log("Body Rendered");
+  console.log(listOfRestaurants);
 
   useEffect(() => {
     console.log("body effect")
@@ -142,11 +146,12 @@ const Body = () => {
   ) : (
     // <div className="body">
     <div className="px-4 md:px-16 py-4 md:py-8 bg-gray-50 min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 mb-10 justify-center">
+      {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 mb-10 justify-center"> */}
+      <div className="flex flex-col sm:flex-col sm:items-center gap-4 sm:gap-6 mb-10 justify-center">
         <input
           type="text"
           placeholder="Search for restaurant, cuisine"
-          className="border border-gray-300 px-4 py-2 rounded-2xl w-full sm:w-64 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-red-200 hover:scale-96"
+          className="border border-gray-300 px-4 py-2 rounded-2xl w-full sm:w-64 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-black-50 hover:scale-96 hover:bg-gray-100"
           value={searchText}
           onChange={(e) => {
             setSearchText(e.target.value);
@@ -156,7 +161,7 @@ const Body = () => {
       {/* </div> */}
       {/* <div className="filter"> */}
         <button 
-          className="bg-red-500 hover:bg-red-600 text-white rounded-xl px-5 p2 text-sm shadow-md cursor-pointer hover:scale-92"
+          className="mask-cover bg-red-500 hover:bg-red-600 text-white rounded-xl px-5 p2 text-sm shadow-md cursor-pointer hover:scale-92"
           onClick={() => {
             const filtered = listOfRestaurants.filter((res) =>
               res.info.name.toLowerCase().include(searchText.toLowerCase())
@@ -212,9 +217,28 @@ const Body = () => {
               key={restaurant.info.id}
               to={"/restaurants/" + restaurant.info.id}
             >
-              <RestaurantCard resData={restaurant} />{" "}
+              {/** if the restaurant is promoted then add a promoted label to it */ }
+              {/* {
+                restaurant.data.promoted ? 
+                <RestaurantCardPromoted resData={restaurant}/> 
+                :  */}
+                {<RestaurantCard resData={restaurant} />
+              }
+              
             </Link>
           ))}
+                  {/* {(filteredRestaurant?.length ? filteredRestaurant : listOfRestaurants)?.map((restaurant) => (
+  <Link
+    key={restaurant?.info?.id}
+    to={`/restaurants/${restaurant?.info?.id}`}
+  >
+    {restaurant?.data?.promoted ? (
+      <RestaurantCardPromoted resData={restaurant} />
+    ) : (
+      <RestaurantCard resData={restaurant} />
+    )}
+  </Link>
+))} */}
         </div>
       </div>
     </div>

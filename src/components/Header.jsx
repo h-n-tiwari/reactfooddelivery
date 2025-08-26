@@ -20,7 +20,7 @@ const Header = () => {
   const onlineStatus = useOnlineStatus();
 
   return (
-    <div className="flex justify-between bg-pink-100 shadow-lg">
+    <div className="flex justify-between bg-pink-50 shadow-lg sm:bg-yellow-50 lg:bg-violet-100">
       <div className="logo-container">
         <img className="w-40" src={LOGO_URL} />
       </div>
