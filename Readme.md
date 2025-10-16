@@ -53,3 +53,7 @@
 - Whenever a State Variable updates React Re-Rendered the Components.
 - useEffect() - 
 
+# Two Types of Routing in Web Apps
+ - Client Side Routing
+ - Server Side Routing
+

@@ -1,5 +1,6 @@
 import RestaurantCard from "./RestaurantCard.jsx";
-// import { withPromotedLabel } from "./RestaurantCard.jsx";  
+import { withPromotedLabel } from "./RestaurantCard.jsx";
+
 // import resList from "../utils/mockData.jsx";     // comnt. for line 5
 import { useEffect, useState } from "react"; // line 6
 // import resList from "../utils/mockData.jsx"; // line 9
@@ -17,7 +18,22 @@ const Body = () => {
 
   const [searchText, setSearchText] = useState("");
 
+  // ------Higher Order Function--------
+
+  console.log("Body Rendered", listOfRestaurants);
+
+
+
+
+
+
+
+
+
+
+
   // const RestaurantCardPromoted = withPromotedLabel(RestaurantCard);
+   const RestaurantCardPromoted = withPromotedLabel(RestaurantCard);
 
   // Don't use useState hook inside the if else condition and function and for it'll create inconsistnecy in ur program and react doesn't like inconsistency
   // Whenever state variables update, react triggers a reconciliation cycle(re-renders the component)
@@ -25,33 +41,31 @@ const Body = () => {
   console.log(listOfRestaurants);
 
   useEffect(() => {
-    console.log("body effect")
+    console.log("body effect");
     fetchData();
-  },[]);
+  }, []);
 
   const fetchData = async () => {
-        const data = await fetch(
+    const data = await fetch(
       "https://cors-handlers.vercel.app/api/?url=https%3A%2F%2Fwww.swiggy.com%2Fdapi%2Frestaurants%2Flist%2Fv5%3Flat%3D18.9581934%26lng%3D72.8320729%26is-seo-homepage-enabled%3Dtrue%26page_type%3DDESKTOP_WEB_LISTING"
     );
 
     const json = await data.json();
-    const resData = json?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants || []
+    const resData =
+      json?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+        ?.restaurants || [];
 
     // Optional Chaining
 
     setlistOfRestaurant(resData);
     setFilteredRestaurant(resData);
-
   };
 
   const onlineStatus = useOnlineStatus();
 
-  if (onlineStatus === false) 
+  if (onlineStatus === false)
     return (
-      <h1> 
-        Looks Like you're offline!! Please check your internet connection
-      </h1>
-
+      <h1>Looks Like you're offline!! Please check your internet connection</h1>
     );
   // comnt for line 4
 
@@ -140,7 +154,6 @@ const Body = () => {
   //     },
   // ];
 
-
   return listOfRestaurants?.length === 0 ? (
     <Shimmer />
   ) : (
@@ -156,11 +169,10 @@ const Body = () => {
           onChange={(e) => {
             setSearchText(e.target.value);
           }}
-        
         />
-      {/* </div> */}
-      {/* <div className="filter"> */}
-        <button 
+        {/* </div> */}
+        {/* <div className="filter"> */}
+        <button
           className="mask-cover bg-red-500 hover:bg-red-600 text-white rounded-xl px-5 p2 text-sm shadow-md cursor-pointer hover:scale-92"
           onClick={() => {
             const filtered = listOfRestaurants.filter((res) =>
@@ -189,12 +201,13 @@ const Body = () => {
             // console.log(listOfRestaurants);       // comnt. for line 8
 
             setlistOfRestaurant(filteredList);
-          
           }}
         >
           Top Rated Restaurant
         </button>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"> {/*res-container*/}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {" "}
+          {/*res-container*/}
           {/* <RestaurantCard 
                             resName="McDonald's"
                             cuisine="American Burger"
@@ -204,41 +217,26 @@ const Body = () => {
                             cuisine="Burger"
                         /> */}
           {/* <RestaurantCard/> */}
-
           {/* {resList?.map((res,idx)=>(
 			                <React.Fragment key={idx}>				
 				            <RestaurantCard resData={res} />
 			                </React.Fragment>
 		                ))} */}
-
           {/* {resList.map((restaurant) => (            comnt. for line 5 */}
           {listOfRestaurants?.map((restaurant) => (
             <Link
               key={restaurant.info.id}
               to={"/restaurants/" + restaurant.info.id}
             >
-              {/** if the restaurant is promoted then add a promoted label to it */ }
-              {/* {
-                restaurant.data.promoted ? 
+              {/** if the restaurant is promoted then add a promoted label to it */}
+              {
+                restaurant.info?. Promoted ? 
                 <RestaurantCardPromoted resData={restaurant}/> 
-                :  */}
-                {<RestaurantCard resData={restaurant} />
-              }
-              
+                : 
+              <RestaurantCard resData={restaurant} />}
             </Link>
           ))}
-                  {/* {(filteredRestaurant?.length ? filteredRestaurant : listOfRestaurants)?.map((restaurant) => (
-  <Link
-    key={restaurant?.info?.id}
-    to={`/restaurants/${restaurant?.info?.id}`}
-  >
-    {restaurant?.data?.promoted ? (
-      <RestaurantCardPromoted resData={restaurant} />
-    ) : (
-      <RestaurantCard resData={restaurant} />
-    )}
-  </Link>
-))} */}
+         
         </div>
       </div>
     </div>
