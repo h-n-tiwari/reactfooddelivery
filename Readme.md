@@ -57,3 +57,11 @@
  - Client Side Routing
  - Server Side Routing
 
+<!-- <!DOCTYPE html><html lang=en><script type=importmap>{"imports":{"eg6pA":"/Grocery.5a14f54a.js"}}</script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><link rel=stylesheet href=/reactfooddelivery.56247658.css><title>React</title><body>
+
+<div id=root>
+        <h1> James is here! </h1>
+    </div>
+
+    <script type=module src=/reactfooddelivery.eef40ccc.js></script>
+ -->
